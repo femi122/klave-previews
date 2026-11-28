@@ -1,73 +1,74 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Country Creamery · Port Harcourt</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Country Creamery · Café &amp; treats in Port Harcourt</title>
 <meta name="description" content="A cozy Port Harcourt spot to hang out or get work done, with cakes, burgers, pizza and ice cream.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;600;700&display=swap">
-<style>
-:root{--bg:#fff7f2;--ink:#2b1b17;--muted:#7a5f57;--accent:#e0566b;--soft:#fde4e4;--card:#ffffff;--display:'Fredoka', system-ui, sans-serif;--body:'Nunito', system-ui, sans-serif;}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
-.preview{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:8px 16px}
-.preview b{font-weight:600}
-nav{display:flex;justify-content:space-between;align-items:center;padding-block:20px;gap:16px}
-.logo{font:700 20px/1 var(--display);text-decoration:none;letter-spacing:-.01em}
-.navlinks{display:flex;gap:22px;font-size:15px;color:var(--muted)} .navlinks a{text-decoration:none}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px;font-size:16px}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid currentColor}
-.btn svg{width:18px;height:18px}
-.hero{display:grid;gap:40px;padding-block:48px 72px;align-items:center}
-.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
-h1{font:400 clamp(40px,6.5vw,72px)/1.04 var(--display);margin:14px 0 18px;letter-spacing:-.02em;text-wrap:balance}
-.sub{font-size:19px;color:var(--muted);max-width:34ch;margin:0 0 28px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.art{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:center;border-radius:32px;background:var(--soft);display:grid;place-items:center;overflow:hidden}
-.ring{position:absolute;inset:14%;border-radius:50%;border:2px solid var(--accent);opacity:.35}
-.ring::after{content:"";position:absolute;inset:16%;border-radius:50%;background:var(--accent);opacity:.12}
-.mono{font:400 clamp(72px,14vw,140px)/1 var(--display);color:var(--accent);position:relative}
-.art .badge{position:absolute;left:20px;right:20px;bottom:20px;background:var(--card);border-radius:14px;padding:12px 16px;font-weight:600;font-size:14px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.08)}
-section{padding-block:72px}
-.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
-h2{font:400 clamp(30px,4vw,44px)/1.1 var(--display);margin:10px 0 32px;letter-spacing:-.01em}
-.services ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.services li{background:var(--card);border-radius:18px;padding:24px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
-.services h3{margin:0 0 6px;font-size:18px} .services p{margin:0;color:var(--muted)}
-.about{background:var(--soft)}
-.about p{font-size:20px;max-width:56ch;margin:0}
-.contact .grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.contact .card{background:var(--card);border-radius:18px;padding:24px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);display:grid;gap:6px;align-content:start}
-.contact .label{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
-.contact .val{font-size:20px;font-weight:600}
-footer{padding-block:32px;color:var(--muted);font-size:14px;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
-.float{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.float svg{width:30px;height:30px}
-/* layout variants */
-.l-split .hero{grid-template-columns:1.1fr .9fr}
-.l-centered .hero{text-align:center;justify-items:center} .l-centered .sub{margin-inline:auto} .l-centered .ctas{justify-content:center}
-.l-centered .art{max-width:560px;aspect-ratio:16/7;border-radius:24px} .l-centered .ring{inset:auto;width:46%;aspect-ratio:1}
-.l-bold h1,.l-bold-light h1{font-weight:800;text-transform:none}
-.l-bold .hero,.l-bold-light .hero{grid-template-columns:1.25fr .75fr}
-.l-bold .art{border-radius:50% 50% 24px 24px}
-.l-bold-light .art{border-radius:24px 120px 24px 24px}
-@media (max-width:760px){.hero{grid-template-columns:1fr!important;padding-block:24px 48px}.navlinks{display:none}section{padding-block:52px}.l-centered .art{aspect-ratio:4/3}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head>
-<body class="l-bold-light">
-<div class="preview"><b>Preview</b> · a free mock-up made for Country Creamery by Klave Labs (klavelabs.com). Not live yet.</div>
-<div class="wrap">
-<nav><a class="logo" href="#top">Country Creamery</a><div class="navlinks"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
-<header class="hero" id="top"><div><div class="kicker">Café &amp; pastries · Abuloma, Port Harcourt</div><h1>Ice cream, pastries and a seat with Wi-Fi.</h1><p class="sub">A cozy Port Harcourt spot to hang out or get work done, with cakes, burgers, pizza and ice cream.</p>
-<div class="ctas"><a class="btn" href="https://wa.me/2347035259384?text=Hello%20Country%20Creamery%2C%20I%20found%20you%20online%20and%20I%27d%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Order on WhatsApp</a><a class="btn ghost" href="tel:07035259384">Call 0703 525 9384</a></div></div>
-<div class="art" aria-hidden="true"><div class="ring"></div><div class="mono">CC</div><div class="badge">Free Wi-Fi · Delivery</div></div></header>
-</div>
-<section class="services" id="services"><div class="wrap"><div class="eyebrow">What we do</div><h2>Services</h2><ul><li><h3>Ice cream</h3><p>Scoops, cones and cups.</p></li><li><h3>Cakes &amp; pastries</h3><p>Fresh pastries and cakes, by the slice or whole.</p></li><li><h3>Burgers &amp; pizza</h3><p>Proper food for when you&#x27;re staying a while.</p></li><li><h3>Delivery</h3><p>Order on WhatsApp for delivery.</p></li></ul></div></section>
-<section class="about" id="about"><div class="wrap"><div class="eyebrow">About us</div><h2>Country Creamery</h2><p>Country Creamery is a cozy restaurant in Port Harcourt, used as a hangout spot and a place to work. We serve pastries, cakes, burgers, pizza and ice cream, with free internet and delivery.</p></div></section>
-<section class="contact" id="contact"><div class="wrap"><div class="eyebrow">Get in touch</div><h2>Visit or message us</h2><div class="grid">
-<div class="card"><span class="label">WhatsApp</span><span class="val">0703 525 9384</span><a class="btn" style="justify-self:start;margin-top:10px" href="https://wa.me/2347035259384?text=Hello%20Country%20Creamery%2C%20I%20found%20you%20online%20and%20I%27d%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Chat now</a></div>
-<div class="card"><span class="label">Address</span><span class="val" style="font-size:17px">8 Okuru-Abuloma Link Road, Port Harcourt</span><a class="btn ghost" style="justify-self:start;margin-top:10px" href="https://www.google.com/maps/search/?api=1&query=Country%20Creamery%2C%208%20Okuru-Abuloma%20Link%20Road%2C%20Port%20Harcourt" target="_blank" rel="noopener">Get directions</a></div>
-</div></div></section>
-<div class="wrap"><footer>© 2026 Country Creamery · Port Harcourt, Nigeria</footer></div>
-<a class="float" href="https://wa.me/2347035259384?text=Hello%20Country%20Creamery%2C%20I%20found%20you%20online%20and%20I%27d%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
-</body></html>
+<meta name="theme-color" content="#fff8f3">
+<meta property="og:title" content="Country Creamery">
+<meta property="og:description" content="A cozy Port Harcourt spot to hang out or get work done, with cakes, burgers, pizza and ice cream.">
+<meta property="og:image" content="img/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="preload" as="image" href="img/hero.webp">
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root{--bg:#fff8f3;--surface:#ffffff;--soft:#fde8e3;--ink:#2a1915;--muted:#7a5f57;--line:#f3e0d8;--accent:#e2506a;--on-accent:#ffffff;--display:'Fredoka', system-ui, sans-serif;--body:'Nunito', system-ui, sans-serif;--display-weight:600;--display-tracking:-.01em;}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "Country Creamery", "telephone": "+2347035259384", "address": {"@type": "PostalAddress", "streetAddress": "8 Okuru-Abuloma Link Road, Port Harcourt", "addressLocality": "Port Harcourt", "addressCountry": "NG"}, "description": "A cozy Port Harcourt spot to hang out or get work done, with cakes, burgers, pizza and ice cream.", "image": "img/hero.webp"}</script>
+</head>
+<body>
+<div class="pbar"><span><b>Preview</b> · designed for Country Creamery by Klave Labs. Not live yet.</span><button class="tourbtn" type="button"><i>?</i>See what this website does</button></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><span class="mark">CC</span>Country Creamery</a>
+  <nav class="links" id="links"><a href="#services">Services</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a class="btn primary sm" href="#menu">Order now</a></nav>
+  <button class="menu-toggle" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main id="top">
+<section class="hero"><div class="bg"><img src="img/hero.webp" alt="" fetchpriority="high"></div><div class="wrap">
+  <span class="eyebrow">Café &amp; treats · Abuloma, Port Harcourt</span>
+  <h1>Ice cream, pastries and a seat with Wi-Fi.</h1>
+  <p class="lead">A cozy Port Harcourt spot to hang out or get work done, with cakes, burgers, pizza and ice cream.</p>
+  <div class="ctas"><a class="btn primary" href="#menu">Order now</a><a class="btn light" href="https://wa.me/2347035259384?text=Hello%20Country%20Creamery%2C%20I%20found%20you%20online%20and%20I%27d%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Chat on WhatsApp</a></div>
+  <div class="chips"><span class="chip">Free Wi-Fi</span><span class="chip">Delivery</span><span class="chip">Work-friendly</span></div>
+</div></section>
+<div class="strip"><div class="wrap"><div class="item rv"><span class=ic><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg></span><div><b>Free Wi-Fi</b><span>Stay and work</span></div></div><div class="item rv"><span class=ic><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><div><b>Delivery</b><span>Order on WhatsApp</span></div></div><div class="item rv"><span class=ic><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16v-8H4zM4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 4 0M12 13V9M12 6.5c-.8-.6-1-1.5-.5-2.5l.5-1 .5 1c.5 1 .3 1.9-.5 2.5z"/></svg></span><div><b>Fresh treats</b><span>Cakes, pastries, ice cream</span></div></div></div></div>
+<section id="services"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Services</span><h2>Come for the treats, stay for the vibe</h2><p class="lead">A hangout spot and a work station, all in one.</p></div>
+  <div class="svc-grid n3"><article class="svc rv"><div class="ph"><img src="img/s1.webp" alt="Ice cream" loading="lazy" width="900" height="675"></div><div class="tx"><h3>Ice cream</h3><p>Scoops, cones and cups.</p></div></article><article class="svc rv"><div class="ph"><img src="img/s2.webp" alt="Cakes &amp; pastries" loading="lazy" width="900" height="675"></div><div class="tx"><h3>Cakes &amp; pastries</h3><p>By the slice or whole.</p></div></article><article class="svc rv"><div class="ph"><img src="img/s3.webp" alt="Burgers &amp; pizza" loading="lazy" width="900" height="675"></div><div class="tx"><h3>Burgers &amp; pizza</h3><p>Proper food for when you&#x27;re staying a while.</p></div></article></div>
+</div></section>
+<section id="menu" style="background:var(--soft)"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Order online</span><h2>What are you craving?</h2><p class="lead">Add treats to your order and send it. We&#x27;ll confirm on WhatsApp.</p></div>
+  <div class="module rv" id="menu-ui"></div>
+</div></section>
+<section id="about"><div class="wrap split">
+  <div class="media rv"><img src="img/about.webp" alt="Country Creamery" loading="lazy"><div class="tag"><b>Abuloma</b>Port Harcourt</div></div>
+  <div class="rv"><span class="eyebrow">About</span><h2>Your cozy spot in Port Harcourt</h2><p class="lead">Country Creamery is a cozy restaurant in Port Harcourt, used as a hangout spot and a place to work. We serve pastries, cakes, burgers, pizza and ice cream, with free internet and delivery.</p><ul class="ticks"><li>Free internet while you work or hang out</li><li>Pastries, cakes, burgers, pizza and ice cream</li><li>Delivery to your door</li></ul>
+  <div style="margin-top:30px"><a class="btn primary" href="#menu">Order now</a></div></div>
+</div></section>
+<section id="gallery" style="padding-top:0"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Gallery</span><h2>A look inside</h2></div>
+  <div class="gallery rv"><button type="button" aria-label="Open photo 1"><img src="img/g1.webp" alt="Country Creamery photo 1" loading="lazy"></button><button type="button" aria-label="Open photo 2"><img src="img/g2.webp" alt="Country Creamery photo 2" loading="lazy"></button><button type="button" aria-label="Open photo 3"><img src="img/g3.webp" alt="Country Creamery photo 3" loading="lazy"></button><button type="button" aria-label="Open photo 4"><img src="img/g4.webp" alt="Country Creamery photo 4" loading="lazy"></button><button type="button" aria-label="Open photo 5"><img src="img/g5.webp" alt="Country Creamery photo 5" loading="lazy"></button><button type="button" aria-label="Open photo 6"><img src="img/g6.webp" alt="Country Creamery photo 6" loading="lazy"></button></div>
+</div></section>
+<section id="faq" style="background:var(--soft)"><div class="wrap">
+  <div class="sec-head center rv"><span class="eyebrow">FAQ</span><h2>Good to know</h2></div>
+  <div class="faq rv"><details><summary>Is the Wi-Fi really free?</summary><p>Yes. Come in, order something and stay as long as you like.</p></details><details><summary>Do you deliver?</summary><p>Yes. Build your order on this page and send it with your address on WhatsApp.</p></details><details><summary>Can I order a whole cake?</summary><p>Yes. Message us on WhatsApp with the size and flavour and when you need it.</p></details></div>
+</div></section>
+<section class="contact" id="contact"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Visit or message us</span><h2>We'd love to hear from you</h2></div>
+  <div class="grid">
+    <div class="cards rv">
+      <a class="cc" href="https://wa.me/2347035259384?text=Hello%20Country%20Creamery%2C%20I%20found%20you%20online%20and%20I%27d%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></span><span><small>WhatsApp</small><b>0703 525 9384</b></span></a>
+      <a class="cc" href="tel:+2347035259384"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Call us</small><b>0703 525 9384</b></span></a>
+      <a class="cc" href="https://www.google.com/maps/search/?api=1&query=Country%20Creamery%2C%208%20Okuru-Abuloma%20Link%20Road%2C%20Port%20Harcourt" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><small>Address · tap for directions</small><b>8 Okuru-Abuloma Link Road, Port Harcourt</b></span></a>
+    </div>
+    <div class="map rv"><iframe title="Map to Country Creamery" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Country%20Creamery%2C%208%20Okuru-Abuloma%20Link%20Road%2C%20Port%20Harcourt&output=embed"></iframe></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Country Creamery · Port Harcourt, Nigeria</span><span>Website by <a href="https://klavelabs.com" target="_blank" rel="noopener">Klave Labs</a></span></div></footer>
+<a class="wafab" href="https://wa.me/2347035259384?text=Hello%20Country%20Creamery%2C%20I%20found%20you%20online%20and%20I%27d%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+<script>window.SITE={"name": "Country Creamery", "wa": "2347035259384", "hours247": false, "modules": [{"kind": "menu", "mount": "menu-ui", "sampleNote": "Sample menu and prices for this preview. Country Creamery sets the real menu and prices.", "cats": [{"name": "Ice cream", "items": [{"name": "Two-scoop cup", "desc": "Pick any two flavours.", "price": 2500, "img": "img/m1.webp"}, {"name": "Waffle cone", "desc": "Two scoops in a fresh waffle cone.", "price": 3000, "img": "img/m2.webp"}, {"name": "Milkshake", "desc": "Thick, cold and blended to order.", "price": 3500, "img": "img/m3.webp"}]}, {"name": "Cakes & pastries", "items": [{"name": "Cake slice", "desc": "Ask for today's flavours.", "price": 2500, "img": "img/m4.webp"}, {"name": "Cupcakes (box of 4)", "desc": "Frosted and boxed.", "price": 4000, "img": "img/m5.webp"}, {"name": "Brownie", "desc": "Rich, fudgy chocolate brownie.", "price": 1500, "img": "img/m6.webp"}]}, {"name": "Burgers & pizza", "items": [{"name": "Classic burger", "desc": "Beef patty, cheese, lettuce and sauce.", "price": 5000, "img": "img/m7.webp"}, {"name": "Pizza (medium)", "desc": "Choose your toppings when you order.", "price": 7500, "img": "img/m8.webp"}]}]}], "tour": [{"sel": "#menu .module", "title": "A menu customers can order from", "text": "Customers tap to add treats, see the total, and send the whole order to your WhatsApp with their address.", "block": "center"}, {"sel": "#menu .mod-side", "title": "A cart that follows them", "text": "A 'View order' button stays on screen once something's in the cart, so they finish the order.", "block": "center"}, {"sel": "#gallery .gallery", "title": "Photos that sell", "text": "A full-screen photo gallery. Customers can swipe through your work before they ever call.", "block": "center"}, {"sel": "#contact .map", "title": "Directions built in", "text": "A live map with your address. Customers tap once and their phone gives them directions to your door.", "block": "center"}, {"sel": ".wafab", "title": "One tap to chat", "text": "This WhatsApp button follows customers down the page, so they can message you the moment they're ready.", "block": "center"}, {"sel": "#contact .cards", "title": "Set up to show on Google", "text": "Your name, services, address and phone are marked up the way Google reads them, so you can show up properly in search and on Maps.", "block": "center"}, {"sel": ".hero", "title": "Designed for phones first", "text": "Most customers will find you on their phone. Every section, button and form here is built for a small screen.", "block": "start"}]};</script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
