@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peace and Health Dental Clinic · Lagos</title>
+<meta name="description" content="Modern equipment, a quiet setting, and doctors who take the time to explain your treatment.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f6f7f2;--ink:#1d2a22;--muted:#5a6a5f;--accent:#2f7d5b;--soft:#e3efe7;--card:#ffffff;--display:'DM Serif Display', Georgia, serif;--body:'DM Sans', system-ui, sans-serif;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.preview{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:8px 16px}
+.preview b{font-weight:600}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:20px;gap:16px}
+.logo{font:700 20px/1 var(--display);text-decoration:none;letter-spacing:-.01em}
+.navlinks{display:flex;gap:22px;font-size:15px;color:var(--muted)} .navlinks a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid currentColor}
+.btn svg{width:18px;height:18px}
+.hero{display:grid;gap:40px;padding-block:48px 72px;align-items:center}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font:400 clamp(40px,6.5vw,72px)/1.04 var(--display);margin:14px 0 18px;letter-spacing:-.02em;text-wrap:balance}
+.sub{font-size:19px;color:var(--muted);max-width:34ch;margin:0 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.art{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:center;border-radius:32px;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+.ring{position:absolute;inset:14%;border-radius:50%;border:2px solid var(--accent);opacity:.35}
+.ring::after{content:"";position:absolute;inset:16%;border-radius:50%;background:var(--accent);opacity:.12}
+.mono{font:400 clamp(72px,14vw,140px)/1 var(--display);color:var(--accent);position:relative}
+.art .badge{position:absolute;left:20px;right:20px;bottom:20px;background:var(--card);border-radius:14px;padding:12px 16px;font-weight:600;font-size:14px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+section{padding-block:72px}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h2{font:400 clamp(30px,4vw,44px)/1.1 var(--display);margin:10px 0 32px;letter-spacing:-.01em}
+.services ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.services li{background:var(--card);border-radius:18px;padding:24px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.services h3{margin:0 0 6px;font-size:18px} .services p{margin:0;color:var(--muted)}
+.about{background:var(--soft)}
+.about p{font-size:20px;max-width:56ch;margin:0}
+.contact .grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.contact .card{background:var(--card);border-radius:18px;padding:24px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);display:grid;gap:6px;align-content:start}
+.contact .label{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.contact .val{font-size:20px;font-weight:600}
+footer{padding-block:32px;color:var(--muted);font-size:14px;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.float{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.float svg{width:30px;height:30px}
+/* layout variants */
+.l-split .hero{grid-template-columns:1.1fr .9fr}
+.l-centered .hero{text-align:center;justify-items:center} .l-centered .sub{margin-inline:auto} .l-centered .ctas{justify-content:center}
+.l-centered .art{max-width:560px;aspect-ratio:16/7;border-radius:24px} .l-centered .ring{inset:auto;width:46%;aspect-ratio:1}
+.l-bold h1,.l-bold-light h1{font-weight:800;text-transform:none}
+.l-bold .hero,.l-bold-light .hero{grid-template-columns:1.25fr .75fr}
+.l-bold .art{border-radius:50% 50% 24px 24px}
+.l-bold-light .art{border-radius:24px 120px 24px 24px}
+@media (max-width:760px){.hero{grid-template-columns:1fr!important;padding-block:24px 48px}.navlinks{display:none}section{padding-block:52px}.l-centered .art{aspect-ratio:4/3}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body class="l-centered">
+<div class="preview"><b>Preview</b> · a free mock-up made for Peace and Health Dental Clinic by Klave Labs (klavelabs.com). Not live yet.</div>
+<div class="wrap">
+<nav><a class="logo" href="#top">Peace and Health Dental Clinic</a><div class="navlinks"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+<header class="hero" id="top"><div><div class="kicker">Dental clinic · Opebi, Ikeja</div><h1>Calm, careful dentistry in Ikeja.</h1><p class="sub">Modern equipment, a quiet setting, and doctors who take the time to explain your treatment.</p>
+<div class="ctas"><a class="btn" href="https://wa.me/2348164414957?text=Hello%20Peace%20and%20Health%20Dental%20Clinic%2C%20I%20found%20you%20online%20and%20I%27d%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Book a visit</a><a class="btn ghost" href="tel:08164414957">Call 0816 441 4957</a></div></div>
+<div class="art" aria-hidden="true"><div class="ring"></div><div class="mono">PA</div><div class="badge">MDCN-certified dentists</div></div></header>
+</div>
+<section class="services" id="services"><div class="wrap"><div class="eyebrow">What we do</div><h2>Services</h2><ul><li><h3>General dentistry</h3><p>Check-ups, cleaning and fillings for the whole family.</p></li><li><h3>Cosmetic dentistry</h3><p>Veneers, bonding and smile makeovers.</p></li><li><h3>Orthodontics</h3><p>Braces and aligners for children and adults.</p></li><li><h3>Teeth whitening</h3><p>Professional whitening done safely in the clinic.</p></li></ul></div></section>
+<section class="about" id="about"><div class="wrap"><div class="eyebrow">About us</div><h2>Peace and Health Dental Clinic</h2><p>Peace and Health Dental Clinic treats every patient one-on-one, using modern equipment in a calm environment. Our doctors and nurses are certified by the Medical and Dental Council of Nigeria, and we keep our care professional and affordable.</p></div></section>
+<section class="contact" id="contact"><div class="wrap"><div class="eyebrow">Get in touch</div><h2>Visit or message us</h2><div class="grid">
+<div class="card"><span class="label">WhatsApp</span><span class="val">0816 441 4957</span><a class="btn" style="justify-self:start;margin-top:10px" href="https://wa.me/2348164414957?text=Hello%20Peace%20and%20Health%20Dental%20Clinic%2C%20I%20found%20you%20online%20and%20I%27d%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Chat now</a></div>
+<div class="card"><span class="label">Address</span><span class="val" style="font-size:17px">Opebi Street, by Salvation Bus Stop, Ikeja, Lagos</span><a class="btn ghost" style="justify-self:start;margin-top:10px" href="https://www.google.com/maps/search/?api=1&query=Peace%20and%20Health%20Dental%20Clinic%2C%20Opebi%20Street%2C%20by%20Salvation%20Bus%20Stop%2C%20Ikeja%2C%20Lagos" target="_blank" rel="noopener">Get directions</a></div>
+</div></div></section>
+<div class="wrap"><footer>© 2026 Peace and Health Dental Clinic · Lagos, Nigeria</footer></div>
+<a class="float" href="https://wa.me/2348164414957?text=Hello%20Peace%20and%20Health%20Dental%20Clinic%2C%20I%20found%20you%20online%20and%20I%27d%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+</body></html>
