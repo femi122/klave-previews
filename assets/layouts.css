@@ -254,3 +254,7 @@
   .sheet,.L-framed .sec-module,.contact-framed{margin-inline:8px;border-radius:24px}
 }
 @media (prefers-reduced-motion:reduce){.ticker .tk{animation:none}}
+
+/* Long words or addresses in a business description must never widen the page */
+.split>*,.ed-grid>*,.bold-grid>*,.min-about>*,.bento-about>*,.ed-svc>*,.ed-faq>*,.contact .grid>*,.mod-grid>*{min-width:0}
+p,h1,h2,h3,.lead,li,summary,b{overflow-wrap:break-word}
