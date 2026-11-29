@@ -13,7 +13,8 @@ const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
 
   /* nav */
   const nav = $(".nav");
-  const onScroll = () => nav.classList.toggle("solid", window.scrollY > 40);
+  const fixedNav = document.body.classList.contains("navstatic");
+  const onScroll = () => nav.classList.toggle("solid", fixedNav || window.scrollY > 40);
   onScroll(); addEventListener("scroll", onScroll, { passive: true });
   const mt = $(".menu-toggle"), links = $(".links");
   if (mt) mt.addEventListener("click", () => { const o = links.classList.toggle("open"); mt.setAttribute("aria-expanded", o); if (o) nav.classList.add("solid"); });
