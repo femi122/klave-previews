@@ -48,7 +48,8 @@ const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
 
   /* ---------- request builder (booking / quote / planner / chef / car) ---------- */
   function requestBuilder(root, cfg) {
-    const state = {};
+    const state = {}, extra = [];
+    let suggestBox = null;
     const main = document.createElement("div"); main.className = "mod-main";
     const side = document.createElement("aside"); side.className = "mod-side";
     let k = 0;
@@ -94,6 +95,32 @@ const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
         state[st.key] = st.palettes[0].name;
         box.innerHTML = head + `<div class="swatches">${st.palettes.map((p, i) => `<button type="button" class="swwrap" data-v="${esc(p.name)}" aria-pressed="${i === 0}"><span class="sw">${p.colors.map(c => `<span style="background:${c}"></span>`).join("")}</span>${esc(p.name)}</button>`).join("")}</div>`;
         box.addEventListener("click", e => { const b = e.target.closest(".swwrap"); if (!b) return; state[st.key] = b.dataset.v; $$(".swwrap", box).forEach(x => x.setAttribute("aria-pressed", x === b)); paintMood(); update(); });
+      } else if (st.type === "cards") {
+        state[st.key] = st.multi ? [] : null;
+        box.innerHTML = head + `<div class="cards" role="group" aria-label="${esc(st.label)}">${st.options.map(o => `<button type="button" class="card-opt" data-v="${esc(o.v)}" aria-pressed="false">${o.ic ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${o.ic}</svg>` : ""}<b>${esc(o.v)}</b>${o.sub ? `<small>${esc(o.sub)}</small>` : ""}</button>`).join("")}</div>`;
+        box.addEventListener("click", e => {
+          const b = e.target.closest(".card-opt"); if (!b) return;
+          const v = b.dataset.v;
+          if (st.multi) { const a = state[st.key]; const i = a.indexOf(v); i < 0 ? a.push(v) : a.splice(i, 1); b.setAttribute("aria-pressed", i < 0); }
+          else { state[st.key] = v; $$(".card-opt", box).forEach(x => x.setAttribute("aria-pressed", x === b)); }
+          update();
+        });
+        box.dataset.key = st.key;
+        box.setChip = v => { state[st.key] = v; $$(".card-opt", box).forEach(x => x.setAttribute("aria-pressed", x.dataset.v === v)); update(); };
+      } else if (st.type === "locate") {
+        box.innerHTML = head + `<div class="locate"><button type="button" class="btn primary sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>${esc(st.button || "Share my location")}</button><span class="loc-status side-note">${esc(st.hint || "Uses your phone's GPS, so the team knows exactly where to come.")}</span></div><div class="fields"><label class="field">${esc(st.typeLabel || "Or describe where you are")}<input data-k="${st.key}_text" placeholder="${esc(st.ph || "e.g. Third Mainland Bridge, towards Oworonshoki")}"></label></div>`;
+        const stat = $(".loc-status", box);
+        $(".btn", box).addEventListener("click", () => {
+          if (!navigator.geolocation) { stat.textContent = "Location isn't available on this device. Type where you are instead."; return; }
+          stat.textContent = "Finding you…";
+          navigator.geolocation.getCurrentPosition(p => {
+            const { latitude: la, longitude: lo } = p.coords;
+            state[st.key] = `https://maps.google.com/?q=${la.toFixed(5)},${lo.toFixed(5)}`;
+            stat.innerHTML = `<b style="color:var(--accent)">Location added ✓</b> It goes in the message as a Google Maps link.`;
+            update();
+          }, () => { stat.textContent = "Couldn't get your location. Type where you are instead."; }, { enableHighAccuracy: true, timeout: 12000 });
+        });
+        box.addEventListener("input", e => { if (e.target.dataset.k) { state[e.target.dataset.k] = e.target.value; update(); } });
       } else if (st.type === "fields") {
         box.innerHTML = head + `<div class="fields">${st.fields.map(f => f.type === "textarea"
           ? `<label class="field" style="grid-column:1/-1">${esc(f.label)}<textarea rows="3" data-k="${f.key}" placeholder="${esc(f.ph || "")}"></textarea></label>`
@@ -101,6 +128,9 @@ const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
         box.addEventListener("input", e => { if (e.target.dataset.k) { state[e.target.dataset.k] = e.target.value; update(); } });
       }
       main.appendChild(box);
+      if (cfg.suggest && cfg.suggest.key === st.key) {
+        const sg = document.createElement("div"); sg.className = "suggest"; sg.hidden = true; main.appendChild(sg); suggestBox = sg;
+      }
     });
 
     let mood;
@@ -119,8 +149,9 @@ const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
     side.append(Object.assign(document.createElement("div"), { className: "eyebrow", textContent: cfg.sideTitle || "Your request" }), sum, prevLabel, prev, send, note);
 
     function rows() {
-      const r = [];
+      const r = extra.map(x => [x.label, x.v]);
       cfg.steps.forEach(st => {
+        if (st.type === "locate") { if (state[st.key]) r.push(["Location", state[st.key]]); if (state[st.key + "_text"]) r.push([st.textSum || "Where", state[st.key + "_text"]]); return; }
         if (st.type === "fields") st.fields.forEach(f => state[f.key] && r.push([f.label, state[f.key]]));
         else if (st.type === "date") { state[st.key] && r.push([st.sumLabel || "Date", fmtDate(state[st.key]) + (state[st.key + "_time"] ? " · " + state[st.key + "_time"] : "")]); }
         else if (st.type === "daterange") {
@@ -135,13 +166,23 @@ const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
     }
     function update() {
       const r = rows();
+      if (cfg.suggest) {
+        const v = state[cfg.suggest.key], t = v && cfg.suggest.map[v];
+        if (t) r.push([cfg.suggest.label, t]);
+        if (suggestBox) { suggestBox.hidden = !t; if (t) suggestBox.innerHTML = `<span class="eyebrow">${esc(cfg.suggest.label)}</span><b>${esc(t)}</b>${cfg.suggest.note ? `<small>${esc(cfg.suggest.note)}</small>` : ""}`; }
+      }
       sum.innerHTML = r.length ? r.map(([a, b]) => `<div class="r"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join("") : `<div class="cart-empty">${esc(cfg.emptyText || "Pick your options to build your request.")}</div>`;
       const msg = `Hello ${S.name}, ${cfg.intro}\n\n` + r.map(([a, b]) => `• ${a}: ${b}`).join("\n") + `\n\nSent from your website`;
       prev.textContent = msg; send.href = wa(msg);
     }
     const grid = document.createElement("div"); grid.className = "mod-grid"; grid.append(main, side);
     root.appendChild(grid); paintMood(); update();
-    return { set: (key, v) => { const b = main.querySelector(`[data-key="${key}"]`); b && b.setChip(v); } };
+    return { set: (key, v, label) => {
+      const b = main.querySelector(`[data-key="${key}"]`);
+      if (b && b.setChip && [...b.querySelectorAll("[data-v]")].some(x => x.dataset.v === v)) return b.setChip(v);
+      const i = extra.findIndex(x => x.key === key); const it = { key, v, label: label || key };
+      i < 0 ? extra.unshift(it) : (extra[i] = it); update();
+    } };
   }
 
   /* ---------- menu + cart ---------- */
@@ -188,12 +229,88 @@ const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
     const classes = ["All", ...new Set(cfg.cars.map(c => c.cls))];
     root.innerHTML = `<div class="tabs" role="tablist" style="margin-bottom:22px">${classes.map((c, i) => `<button class="tab" role="tab" aria-selected="${i === 0}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div><div class="fleet"></div>`;
     const fl = $(".fleet", root);
-    const draw = c => { fl.innerHTML = cfg.cars.filter(x => c === "All" || x.cls === c).map(x => `<article class="car"><div class="ph"><img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy"><span class="cls">${esc(x.cls)}</span></div><div class="tx"><h3>${esc(x.name)}</h3><div class="specs">${x.specs.map(s => `<span>${esc(s)}</span>`).join("")}</div><p class="side-note" style="margin:0">${esc(x.use)}</p><button class="btn primary sm" data-car="${esc(x.name)}">Book this car</button></div></article>`).join(""); };
+    const draw = c => { fl.innerHTML = cfg.cars.filter(x => c === "All" || x.cls === c).map(x => `<article class="car"><div class="ph"><img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy"><span class="cls">${esc(x.cls)}</span></div><div class="tx"><h3>${esc(x.name)}</h3><div class="specs">${x.specs.map(s => `<span>${esc(s)}</span>`).join("")}</div><p class="side-note" style="margin:0">${esc(x.use)}</p><button class="btn primary sm" data-car="${esc(x.name)}">${esc(cfg.cta || "Book this car")}</button></div></article>`).join("") + (cfg.sampleNote ? `<p class="side-note fleet-note">${esc(cfg.sampleNote)}</p>` : ""); };
     root.addEventListener("click", e => {
       const t = e.target.closest(".tab"); if (t) { $$(".tab", root).forEach(x => x.setAttribute("aria-selected", x === t)); draw(t.dataset.c); }
-      const b = e.target.closest("[data-car]"); if (b && builder) { builder.set("car", b.dataset.car); $("#book").scrollIntoView({ behavior: "smooth" }); }
+      const b = e.target.closest("[data-car]"); if (b && builder) { builder.set("car", b.dataset.car, "Car"); const tgt = document.getElementById(cfg.target); (tgt.closest("section") || tgt).scrollIntoView({ behavior: "smooth" }); }
     });
     draw("All");
+  }
+
+  /* ---------- shop: product grid, quick view, bag ---------- */
+  function shopModule(root, cfg) {
+    const items = cfg.items.map((x, i) => ({ ...x, id: i }));
+    const cats = ["All", ...new Set(items.map(x => x.cat))];
+    const bag = [];
+    let cur = "All";
+    root.innerHTML = `<div class="shop-bar"><div class="tabs" role="tablist">${cats.map((c, i) => `<button class="tab" role="tab" aria-selected="${i === 0}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div><span class="shop-count side-note"></span></div><div class="pgrid"></div>${cfg.sampleNote ? `<p class="side-note shop-note">${esc(cfg.sampleNote)}</p>` : ""}`;
+    const grid = $(".pgrid", root);
+    const draw = () => {
+      const list = items.filter(x => cur === "All" || x.cat === cur);
+      $(".shop-count", root).textContent = list.length + (list.length === 1 ? " item" : " items");
+      grid.innerHTML = list.map(x => `<article class="pcard"><button type="button" class="pimg" data-q="${x.id}" aria-label="View ${esc(x.name)}"><img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy">${x.tag ? `<span class="ptag">${esc(x.tag)}</span>` : ""}<span class="pquick">Quick view</span></button><div class="ptx"><span class="pcat">${esc(x.cat)}</span><h3>${esc(x.name)}</h3><div class="prow"><span class="price">${naira(x.price)}${x.unit ? `<small> ${esc(x.unit)}</small>` : ""}</span><button type="button" class="padd" data-q="${x.id}" aria-label="Add ${esc(x.name)}">+</button></div></div></article>`).join("");
+    };
+    root.addEventListener("click", e => {
+      const t = e.target.closest(".tab"); if (t) { cur = t.dataset.c; $$(".tab", root).forEach(x => x.setAttribute("aria-selected", x === t)); draw(); return; }
+      const q = e.target.closest("[data-q]"); if (q) openQv(items[+q.dataset.q]);
+    });
+    /* quick view */
+    const qv = document.createElement("div"); qv.className = "qv"; qv.hidden = true; qv.setAttribute("role", "dialog"); qv.setAttribute("aria-modal", "true");
+    document.body.appendChild(qv);
+    let sel = null, qty = 1, size = null;
+    function openQv(x) {
+      sel = x; qty = 1; size = x.sizes && x.sizes.length ? null : "";
+      qv.innerHTML = `<div class="qv-card"><button class="qv-x" aria-label="Close">✕</button><div class="qv-img"><img src="${esc(x.img)}" alt="${esc(x.name)}"></div><div class="qv-tx"><span class="pcat">${esc(x.cat)}</span><h3>${esc(x.name)}</h3><div class="price big">${naira(x.price)}${x.unit ? `<small> ${esc(x.unit)}</small>` : ""}</div>${x.desc ? `<p>${esc(x.desc)}</p>` : ""}${x.sizes && x.sizes.length ? `<div class="lbl">${esc(x.sizeLabel || cfg.sizeLabel || "Size")}</div><div class="opts sizes">${x.sizes.map(z => `<button type="button" class="opt" data-z="${esc(z)}" aria-pressed="false">${esc(z)}</button>`).join("")}</div>` : ""}<div class="lbl">Quantity</div><div class="stepper"><button type="button" data-d="-1" aria-label="Fewer">−</button><output>1</output><button type="button" data-d="1" aria-label="More">+</button></div><p class="qv-warn" hidden>Pick a ${esc((x.sizeLabel || cfg.sizeLabel || "size").toLowerCase())} first.</p><button type="button" class="btn primary qv-add">Add to bag</button><a class="qv-ask" target="_blank" rel="noopener" href="${wa(`Hello ${S.name}, is the ${x.name} (${naira(x.price)}) available?\n\nSent from your website`)}">${WA}Ask about this item</a></div></div>`;
+      qv.hidden = false; document.body.classList.add("noscroll"); $(".qv-x", qv).focus();
+    }
+    const closeQv = () => { qv.hidden = true; document.body.classList.remove("noscroll"); };
+    qv.addEventListener("click", e => {
+      if (e.target === qv || e.target.closest(".qv-x")) return closeQv();
+      const z = e.target.closest("[data-z]"); if (z) { size = z.dataset.z; $$("[data-z]", qv).forEach(b => b.setAttribute("aria-pressed", b === z)); $(".qv-warn", qv).hidden = true; return; }
+      const d = e.target.closest("[data-d]"); if (d) { qty = Math.max(1, Math.min(20, qty + +d.dataset.d)); $("output", qv).textContent = qty; return; }
+      if (e.target.closest(".qv-add")) {
+        if (size === null) { $(".qv-warn", qv).hidden = false; return; }
+        const ex = bag.find(l => l.id === sel.id && l.size === size); ex ? ex.qty += qty : bag.push({ id: sel.id, size, qty });
+        closeQv(); drawBag(); openBag();
+      }
+    });
+    addEventListener("keydown", e => { if (e.key === "Escape") { if (!qv.hidden) closeQv(); else if (bd.classList.contains("open")) closeBag(); } });
+    /* bag */
+    const fab = document.createElement("button"); fab.type = "button"; fab.className = "cartfab bagfab"; document.body.appendChild(fab);
+    const bd = document.createElement("aside"); bd.className = "bag"; bd.setAttribute("aria-label", "Your bag"); bd.inert = true;
+    bd.innerHTML = `<div class="bag-head"><b>Your bag</b><button class="qv-x" aria-label="Close">✕</button></div><div class="bag-lines"></div><div class="bag-foot"><div class="total"><span>Total</span><span class="tt">₦0</span></div><div class="opts" role="group" aria-label="Delivery or pickup"><button type="button" class="opt" data-m="Delivery" aria-pressed="true">Delivery</button><button type="button" class="opt" data-m="Pickup" aria-pressed="false">Pickup</button></div><div class="fields"><label class="field">Your name<input data-k="name" placeholder="e.g. Amaka"></label><label class="field baddr">Delivery address<input data-k="addr" placeholder="Street, area"></label></div><a class="btn wa" target="_blank" rel="noopener">${WA}Send order on WhatsApp</a><p class="side-note">Your order arrives on ${esc(S.name)}'s WhatsApp with sizes and a total. They confirm availability and payment.</p></div>`;
+    document.body.appendChild(bd);
+    const openBag = () => { bd.inert = false; bd.classList.add("open"); };
+    const closeBag = () => { bd.classList.remove("open"); bd.inert = true; };
+    fab.onclick = openBag; $(".qv-x", bd).onclick = closeBag;
+    let mode = "Delivery"; const f = {};
+    bd.addEventListener("click", e => {
+      const m = e.target.closest("[data-m]"); if (m) { mode = m.dataset.m; $$("[data-m]", bd).forEach(x => x.setAttribute("aria-pressed", x === m)); $(".baddr", bd).hidden = mode !== "Delivery"; drawBag(); return; }
+      const r = e.target.closest("[data-r]"); if (r) { const i = +r.dataset.r, l = bag[i]; l.qty += +r.dataset.d; if (l.qty <= 0) bag.splice(i, 1); drawBag(); }
+    });
+    bd.addEventListener("input", e => { if (e.target.dataset.k) { f[e.target.dataset.k] = e.target.value; drawBag(); } });
+    function drawBag() {
+      const lines = bag.map(l => ({ ...l, x: items[l.id] }));
+      const tot = lines.reduce((s, l) => s + l.qty * l.x.price, 0), cnt = lines.reduce((s, l) => s + l.qty, 0);
+      $(".bag-lines", bd).innerHTML = lines.length ? lines.map((l, i) => `<div class="bl"><img src="${esc(l.x.img)}" alt=""><div><b>${esc(l.x.name)}</b>${l.size ? `<small>${esc(l.x.sizeLabel || cfg.sizeLabel || "Size")}: ${esc(l.size)}</small>` : ""}<span class="qty"><button data-r="${i}" data-d="-1" aria-label="Remove one">−</button><b>${l.qty}</b><button data-r="${i}" data-d="1" aria-label="Add one">+</button></span></div><span class="price">${naira(l.qty * l.x.price)}</span></div>`).join("") : `<div class="cart-empty">Your bag is empty. Tap an item to add it.</div>`;
+      $(".tt", bd).textContent = naira(tot);
+      const msg = `Hello ${S.name}, I'd like to order (${mode.toLowerCase()}):\n\n` + lines.map(l => `• ${l.qty} × ${l.x.name}${l.size ? ` (${(l.x.sizeLabel || cfg.sizeLabel || "size").toLowerCase()} ${l.size})` : ""}: ${naira(l.qty * l.x.price)}`).join("\n") + `\n\nTotal: ${naira(tot)}` + (f.name ? `\nName: ${f.name}` : "") + (mode === "Delivery" && f.addr ? `\nAddress: ${f.addr}` : "") + `\n\nSent from your website`;
+      const send = $(".btn.wa", bd); send.href = lines.length ? wa(msg) : "#shop"; send.style.opacity = lines.length ? 1 : .5;
+      fab.innerHTML = `<span class="ct">${cnt}</span> View bag · ${naira(tot)}`; fab.classList.toggle("show", cnt > 0);
+    }
+    draw(); drawBag();
+  }
+
+  /* ---------- delivery tracking (demo) ---------- */
+  function trackModule(root, cfg) {
+    root.innerHTML = `<form class="track-form"><label class="field">Tracking number<input name="code" placeholder="e.g. ${esc(cfg.demo)}" autocomplete="off" spellcheck="false"></label><button class="btn primary">Track</button></form><p class="side-note">Demo: try <button type="button" class="linkish" data-demo>${esc(cfg.demo)}</button>. Once the site is live, customers track their real deliveries here.</p><div class="track-out" aria-live="polite"></div>`;
+    const out = $(".track-out", root), inp = $("input", root);
+    const show = code => {
+      if (code.trim().toUpperCase() !== cfg.demo.toUpperCase()) { out.innerHTML = `<p class="cart-empty">No delivery found for “${esc(code)}”. Try the demo number above.</p>`; return; }
+      out.innerHTML = `<div class="track-card"><div class="track-head"><div><span class="eyebrow">${esc(cfg.demo)}</span><b>${esc(cfg.what)}</b><small>${esc(cfg.from)} → ${esc(cfg.to)}</small></div><span class="track-pill">${esc(cfg.steps[cfg.at][0])}</span></div><div class="track-bar"><span style="width:${(100 * cfg.at) / (cfg.steps.length - 1)}%"></span></div><ol class="tl">${cfg.steps.map((x, i) => `<li class="${i < cfg.at ? "done" : i === cfg.at ? "now" : ""}"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></li>`).join("")}</ol></div>`;
+    };
+    $("form", root).addEventListener("submit", e => { e.preventDefault(); show(inp.value); });
+    $("[data-demo]", root).addEventListener("click", () => { inp.value = cfg.demo; show(cfg.demo); });
   }
 
   /* mount modules */
@@ -202,6 +319,8 @@ const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
     const el = document.getElementById(m.mount); if (!el) return;
     if (m.kind === "request") R[m.mount] = requestBuilder(el, m);
     if (m.kind === "menu") menuModule(el, m);
+    if (m.kind === "shop") shopModule(el, m);
+    if (m.kind === "track") trackModule(el, m);
   });
   (S.modules || []).forEach(m => { if (m.kind === "fleet") fleetModule(document.getElementById(m.mount), m, R[m.target]); });
 
