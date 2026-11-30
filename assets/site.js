@@ -301,6 +301,56 @@ const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
     draw(); drawBag();
   }
 
+  /* ---------- property listings: filters, detail view, inspection booking ---------- */
+  function listingsModule(root, cfg) {
+    const L = cfg.items.map((x, i) => ({ ...x, id: i }));
+    const deals = ["All", ...new Set(L.map(x => x.deal))];
+    const types = [...new Set(L.map(x => x.type))];
+    const hasBeds = L.some(x => x.beds);
+    const f = { deal: "All", type: "", beds: 0 };
+    const ic = {
+      pin: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+      bed: '<path d="M3 18V7M21 18v-5a3 3 0 0 0-3-3H10v8M3 14h18M6.5 11.5h.01"/>',
+      bath: '<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/>',
+      size: '<path d="M4 4h16v16H4zM4 9h5M15 4v5M20 15h-5M9 20v-5"/>' };
+    const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[n]}</svg>`;
+    const price = x => `${naira(x.price)}${x.per ? `<small> ${esc(x.per)}</small>` : ""}`;
+    const specs = x => [x.beds ? `<span>${svg("bed")}${x.beds} bed${x.beds > 1 ? "s" : ""}</span>` : "", x.baths ? `<span>${svg("bath")}${x.baths} bath${x.baths > 1 ? "s" : ""}</span>` : "", x.size ? `<span>${svg("size")}${esc(x.size)}</span>` : ""].join("");
+    root.innerHTML = `<div class="lbar"><div class="tabs" role="tablist">${deals.map((d, i) => `<button class="tab" role="tab" aria-selected="${i === 0}" data-deal="${esc(d)}">${esc(d)}</button>`).join("")}</div><div class="lfilters">${types.length > 1 ? `<label class="field">Type<select data-f="type"><option value="">Any type</option>${types.map(t => `<option>${esc(t)}</option>`).join("")}</select></label>` : ""}${hasBeds ? `<label class="field">Bedrooms<select data-f="beds"><option value="0">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>` : ""}</div></div><p class="lcount side-note"></p><div class="lgrid"></div>${cfg.sampleNote ? `<p class="side-note shop-note">${esc(cfg.sampleNote)}</p>` : ""}`;
+    const grid = $(".lgrid", root);
+    const draw = () => {
+      const list = L.filter(x => (f.deal === "All" || x.deal === f.deal) && (!f.type || x.type === f.type) && (!f.beds || (x.beds || 0) >= f.beds));
+      $(".lcount", root).textContent = list.length ? `${list.length} ${list.length === 1 ? "property" : "properties"}` : "";
+      grid.innerHTML = list.length ? list.map(x => `<article class="lcard"><button type="button" class="limg" data-l="${x.id}" aria-label="View ${esc(x.title)}"><img src="${esc(x.imgs[0])}" alt="${esc(x.title)}" loading="lazy"><span class="ldeal" data-d="${esc(x.deal)}">${esc(x.deal)}</span>${x.tag ? `<span class="ltag">${esc(x.tag)}</span>` : ""}<span class="lprice">${price(x)}</span></button><div class="ltx"><h3>${esc(x.title)}</h3><p class="larea">${svg("pin")}${esc(x.area)}</p><div class="lspecs">${specs(x)}</div><button type="button" class="btn line sm" data-l="${x.id}">View details</button></div></article>`).join("") : `<p class="cart-empty">No properties match. Try a different filter.</p>`;
+    };
+    root.addEventListener("click", e => {
+      const t = e.target.closest("[data-deal]"); if (t) { f.deal = t.dataset.deal; $$("[data-deal]", root).forEach(x => x.setAttribute("aria-selected", x === t)); draw(); return; }
+      const b = e.target.closest("[data-l]"); if (b) open(L[+b.dataset.l]);
+    });
+    root.addEventListener("change", e => { const k = e.target.dataset.f; if (k) { f[k] = k === "beds" ? +e.target.value : e.target.value; draw(); } });
+    /* detail view */
+    const dv = document.createElement("div"); dv.className = "qv ldv"; dv.hidden = true; dv.setAttribute("role", "dialog"); dv.setAttribute("aria-modal", "true");
+    document.body.appendChild(dv);
+    let cur = null, when = { date: "", time: "" };
+    function msg() {
+      return `Hello ${S.name}, I'd like to book an inspection:\n\n• Property: ${cur.title}, ${cur.area}\n• Price: ${naira(cur.price)}${cur.per ? " " + cur.per : ""}` + (when.date ? `\n• Date: ${fmtDate(when.date)}` : "") + (when.time ? `\n• Time: ${when.time}` : "") + `\n\nSent from your website`;
+    }
+    function open(x) {
+      cur = x; when = { date: "", time: "" };
+      dv.innerHTML = `<div class="qv-card ldv-card"><button class="qv-x" aria-label="Close">✕</button><div class="ldv-gal"><img class="ldv-main" src="${esc(x.imgs[0])}" alt="${esc(x.title)}"><div class="ldv-thumbs">${x.imgs.map((im, i) => `<button type="button" data-im="${i}" aria-pressed="${i === 0}" aria-label="Photo ${i + 1}"><img src="${esc(im)}" alt=""></button>`).join("")}</div></div><div class="qv-tx"><span class="pcat">${esc(x.deal)} · ${esc(x.type)}</span><h3>${esc(x.title)}</h3><p class="larea">${svg("pin")}${esc(x.area)}</p><div class="price big">${price(x)}</div><div class="lspecs">${specs(x)}</div>${x.feats && x.feats.length ? `<ul class="lfeats">${x.feats.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}<div class="lbook"><div class="lbl">Book an inspection</div><div class="fields"><label class="field">Day<input type="date" min="${today()}" data-w="date"></label><label class="field">Time<select data-w="time"><option value="">Any time</option><option>Morning (9am–12pm)</option><option>Afternoon (12–4pm)</option><option>Evening (4–6pm)</option></select></label></div><a class="btn wa ldv-send" target="_blank" rel="noopener">${WA}Book inspection on WhatsApp</a></div></div></div>`;
+      $(".ldv-send", dv).href = wa(msg());
+      dv.hidden = false; document.body.classList.add("noscroll"); $(".qv-x", dv).focus();
+    }
+    const close = () => { dv.hidden = true; document.body.classList.remove("noscroll"); };
+    dv.addEventListener("click", e => {
+      if (e.target === dv || e.target.closest(".qv-x")) return close();
+      const t = e.target.closest("[data-im]"); if (t) { $(".ldv-main", dv).src = cur.imgs[+t.dataset.im]; $$("[data-im]", dv).forEach(b => b.setAttribute("aria-pressed", b === t)); }
+    });
+    dv.addEventListener("input", e => { const k = e.target.dataset.w; if (k) { when[k] = e.target.value; $(".ldv-send", dv).href = wa(msg()); } });
+    addEventListener("keydown", e => { if (e.key === "Escape" && !dv.hidden) close(); });
+    draw();
+  }
+
   /* ---------- delivery tracking (demo) ---------- */
   function trackModule(root, cfg) {
     root.innerHTML = `<form class="track-form"><label class="field">Tracking number<input name="code" placeholder="e.g. ${esc(cfg.demo)}" autocomplete="off" spellcheck="false"></label><button class="btn primary">Track</button></form><p class="side-note">Demo: try <button type="button" class="linkish" data-demo>${esc(cfg.demo)}</button>. Once the site is live, customers track their real deliveries here.</p><div class="track-out" aria-live="polite"></div>`;
@@ -321,6 +371,7 @@ const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
     if (m.kind === "menu") menuModule(el, m);
     if (m.kind === "shop") shopModule(el, m);
     if (m.kind === "track") trackModule(el, m);
+    if (m.kind === "listings") listingsModule(el, m);
   });
   (S.modules || []).forEach(m => { if (m.kind === "fleet") fleetModule(document.getElementById(m.mount), m, R[m.target]); });
 
